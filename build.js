@@ -123,7 +123,9 @@ const SKILLS = [
   ["Practices", "DDD, Clean Architecture, API design, incident response, onboarding and documentation"],
 ];
 
-const EDUCATION = [["B.S. in Game Engineering, Paichai University", "2014 – 2020"]];
+const EDUCATION = [
+  ["B.S. in Game Engineering, Paichai University", "2014 – 2020", "Includes mandatory military service in Korea (enlisted Dec 2015)"],
+];
 const CERTS = [
   ["Engineer Information Processing (Korea)", "2019"],
   ["JLPT N2", "2020"],
@@ -182,7 +184,10 @@ function renderJob(j) {
 function render(posts) {
   const now = new Date();
   const description = `${PROFILE.name} — ${PROFILE.title} in ${PROFILE.location}. Payments, telemedicine, and game platforms; DDD, AWS, and CI/CD.`;
-  const rows = (list) => list.map(([a, b]) => `<li><span>${esc(a)}</span><span class="muted">${esc(b)}</span></li>`).join("");
+  const rows = (list) =>
+    list
+      .map(([a, b, note]) => `<li><span>${esc(a)}${note ? `<small class="note">${esc(note)}</small>` : ""}</span><span class="muted">${esc(b)}</span></li>`)
+      .join("");
 
   return `<!doctype html>
 <html lang="en">
@@ -259,6 +264,7 @@ li{margin:3px 0}
 .skills dd{margin:0;color:var(--muted)}
 .muted{color:var(--muted)}
 .list .muted{flex:none;white-space:nowrap}
+.list .note{display:block;margin-top:2px;font-size:12px;color:var(--muted)}
 .writing{margin:0}
 .writing a{color:var(--accent);font-weight:600;text-decoration:none}
 .writing a:hover{text-decoration:underline}
